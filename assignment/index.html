@@ -1,0 +1,251 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIDDEN FACTS | Biology and Chemistry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+/* HEADER */
+header {
+    background: #12345a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 35px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* TOP NAVIGATION */
+nav {
+    background: #071d36;
+    display: flex;
+    justify-content: center;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 17px 35px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: #2471a3;
+}
+
+/* PAGE LAYOUT */
+.container {
+    display: flex;
+    min-height: 600px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #e1e8f0;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: #12345a;
+    border-bottom: 2px solid #12345a;
+    padding-bottom: 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #222;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+}
+
+.sidebar a:hover {
+    background: #12345a;
+    color: white;
+}
+
+/* MAIN CONTENT */
+main {
+    flex: 1;
+    padding: 35px;
+    background: white;
+}
+
+main h2 {
+    color: #12345a;
+}
+
+/* FOOTER */
+footer {
+    background: #071d36;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    nav button {
+        padding: 15px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HIDDEN FACTS</h1>
+    <p>Exploring the Secrets of Biology and Chemistry</p>
+</header>
+
+<!-- TOP NAVIGATION -->
+<nav>
+    <button id="biologyBtn" class="active" onclick="showBiology()">
+        BIOLOGY
+    </button>
+
+    <button id="chemistryBtn" onclick="showChemistry()">
+        CHEMISTRY
+    </button>
+</nav>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3 id="sidebarTitle">BIOLOGY COURSES</h3>
+        <div id="sidebarLinks"></div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+        <h2>Welcome to HIDDEN FACTS</h2>
+        <p>Select a course from the sidebar to explore its content.</p>
+    </main>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 HIDDEN FACTS. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// BIOLOGY COURSE CONTENT
+const biologyCourses = [
+    {name: "Vertebrates", link: "vertebrates.html"},
+    {name: "Invertebrates", link: "invertebrates.html"},
+    {name: "Plant Divisions", link: "plant.html"},
+    {name: "Cell Biology", link: "#"},
+    {name: "Genetics", link: "#"},
+    {name: "Ecology", link: "#"},
+    {name: "Evolution", link: "#"},
+    {name: "Nutrition", link: "#"},
+    {name: "Respiration", link: "#"},
+    {name: "Reproduction", link: "#"}
+];
+
+// CHEMISTRY COURSE CONTENT
+const chemistryCourses = [
+    {name:"separation teqnique",link: "separation.html"},
+    {name:"history of atomic structure",link: "atomicmodel.html"},
+    {name: "chemical bonding", link: "bonding.html"},
+    {name: "Chemical Bonding", link: "#"},
+    {name: "Periodic Table", link: "#"},
+    {name: "Acids, Bases and Salts", link: "#"},
+    {name: "Organic Chemistry", link: "#"},
+    {name: "Electrolysis", link: "#"},
+    {name: "Chemical Equilibrium", link: "#"},
+    {name: "Gas Laws", link: "#"},
+    {name: "Metals and Non-metals", link: "#"},
+    {name: "Chemical Reactions", link: "#"}
+];
+
+// DISPLAY BIOLOGY
+function showBiology() {
+
+    document.getElementById("sidebarTitle").innerHTML = "BIOLOGY COURSES";
+
+    displayCourses(biologyCourses);
+
+    document.getElementById("mainContent").innerHTML = `
+        <h2>Biology</h2>
+        <p>Welcome to the Biology section of HIDDEN FACTS.</p>
+        <p>Explore the different branches of Biology using the course links
+        in the sidebar.</p>
+    `;
+
+    document.getElementById("biologyBtn").classList.add("active");
+    document.getElementById("chemistryBtn").classList.remove("active");
+}
+
+// DISPLAY CHEMISTRY
+function showChemistry() {
+
+    document.getElementById("sidebarTitle").innerHTML = "CHEMISTRY COURSES";
+
+    displayCourses(chemistryCourses);
+
+    document.getElementById("mainContent").innerHTML = `
+        <h2>Chemistry</h2>
+        <p>Welcome to the Chemistry section of HIDDEN FACTS.</p>
+        <p>Explore the different branches of Chemistry using the course links
+        in the sidebar.</p>
+    `;
+
+    document.getElementById("chemistryBtn").classList.add("active");
+    document.getElementById("biologyBtn").classList.remove("active");
+}
+
+// DISPLAY COURSE LINKS
+function displayCourses(courses) {
+
+    let output = "";
+
+    courses.forEach(course => {
+        output += `<a href="${course.link}">${course.name}</a>`;
+    });
+
+    document.getElementById("sidebarLinks").innerHTML = output;
+}
+
+// LOAD BIOLOGY BY DEFAULT
+showBiology();
+
+</script>
+
+</body>
+</html>
